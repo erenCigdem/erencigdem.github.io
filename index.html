@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eren Çiğdem | Matematik & Python Geliştirici Adayı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --bg-card: #111827;
+            --bg-card-hover: #161f33;
+            --border: #1f2937;
+            --border-hover: #38bdf8;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-yellow: #facc15;
+            --accent-green: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(250, 204, 21, 0.05), transparent 30%);
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .lang-btn {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-card);
+            color: var(--accent);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.75rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Hero */
+        header {
+            padding: 5.5rem 0 4rem;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+            color: #4ade80;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent), var(--accent-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.78rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #0b0f19;
+        }
+
+        .btn-primary:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        section {
+            padding: 3.5rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.98rem;
+        }
+
+        /* Grids & Cards */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.5rem;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .card:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .card-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.93rem;
+        }
+
+        /* Skills */
+        .skills-group {
+            margin-bottom: 1.75rem;
+        }
+
+        .skills-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .tag-active {
+            border-color: rgba(56, 189, 248, 0.35);
+            background: rgba(56, 189, 248, 0.08);
+            color: #bae6fd;
+        }
+
+        .tag-learning {
+            border-color: rgba(250, 204, 21, 0.25);
+            background: rgba(250, 204, 21, 0.06);
+            color: #fef08a;
+        }
+
+        /* Project Cards */
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .pill {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .pill-done {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .pill-soon {
+            background: rgba(148, 163, 184, 0.12);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin: 1rem 0 1.25rem;
+        }
+
+        .mini-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact */
+        .contact-box {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(17, 24, 39, 0.95));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.25rem;
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            margin-bottom: 0.6rem;
+        }
+
+        .contact-box p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-box .hero-buttons {
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+            header {
+                padding: 3.5rem 0 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">&lt;<span>eren</span>.dev /&gt;</a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#hakkimda" data-tr="Hakkımda" data-en="About">Hakkımda</a></li>
+                    <li><a href="#yetenekler" data-tr="Yetenekler" data-en="Skills">Yetenekler</a></li>
+                    <li><a href="#projeler" data-tr="Projeler" data-en="Projects">Projeler</a></li>
+                    <li><a href="#iletisim" data-tr="İletişim" data-en="Contact">İletişim</a></li>
+                </ul>
+                <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <div class="status-badge">
+                <span class="dot"></span>
+                <span data-tr="Python & Yazılım Geliştirme Yolculuğu" data-en="Python & Software Development Journey">Python & Yazılım Geliştirme Yolculuğu</span>
+            </div>
+            <h1>
+                <span data-tr="Merhaba, ben" data-en="Hi, I'm">Merhaba, ben</span>
+                <span class="gradient-text">Eren Çiğdem</span>
+            </h1>
+            <p class="hero-subtitle" data-tr="Gazi Üniversitesi Matematik Bölümü son sınıf öğrencisiyim. Analitik düşünme ve problem çözme altyapımı Python ile yazılım geliştirme ve yapay zeka alanlarına taşıyorum." data-en="I am a senior Mathematics student at Gazi University. I combine my analytical problem-solving background with Python software development and artificial intelligence.">Gazi Üniversitesi Matematik Bölümü son sınıf öğrencisiyim. Analitik düşünme ve problem çözme altyapımı Python ile yazılım geliştirme ve yapay zeka alanlarına taşıyorum.</p>
+            <div class="hero-buttons">
+                <a href="#projeler" class="btn btn-primary" data-tr="Projelerimi İncele" data-en="View Projects">Projelerimi İncele</a>
+                <a href="https://github.com/erenCigdem" target="_blank" class="btn btn-secondary" data-tr="GitHub Profilim" data-en="GitHub Profile">GitHub Profilim</a>
+                <a href="mailto:naziferen1@gmail.com" class="btn btn-secondary" data-tr="E-posta Gönder" data-en="Send Email">E-posta Gönder</a>
+            </div>
+        </header>
+
+        <section id="hakkimda">
+            <h2 class="section-title" data-tr="Hakkımda & Eğitim" data-en="About & Education">Hakkımda & Eğitim</h2>
+            <p class="section-desc" data-tr="Akademik matematik temelim ile uygulamalı yazılım eğitimimi birleştirerek gerçek hayatta işe yarayan projeler geliştiriyorum." data-en="Combining my academic mathematics foundation with hands-on software training to build practical real-world applications.">Akademik matematik temelim ile uygulamalı yazılım eğitimimi birleştirerek gerçek hayatta işe yarayan projeler geliştiriyorum.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <span class="card-meta" data-tr="LİSANS • SON SINIF" data-en="BACHELOR'S • SENIOR YEAR">LİSANS • SON SINIF</span>
+                    <h3 data-tr="Gazi Üniversitesi — Matematik" data-en="Gazi University — Mathematics">Gazi Üniversitesi — Matematik</h3>
+                    <p data-tr="Matematik lisans eğitimim boyunca kazandığım analitik düşünme, soyutlama ve algoritmik problem çözme becerilerini yazılım geliştirme süreçlerine uyguluyorum." data-en="Applying analytical thinking, abstraction, and algorithmic problem-solving skills gained throughout my Mathematics degree to software engineering.">Matematik lisans eğitimim boyunca kazandığım analitik düşünme, soyutlama ve algoritmik problem çözme becerilerini yazılım geliştirme süreçlerine uyguluyorum.</p>
+                </div>
+                <div class="card">
+                    <span class="card-meta">2026 — 2027</span>
+                    <h3 data-tr="Vektörel Bilişim — Python & Yapay Zeka" data-en="Vektörel Bilişim — Python & AI Training">Vektörel Bilişim — Python & Yapay Zeka</h3>
+                    <p data-tr="Temel Python ve modüler mimariden başlayarak dosya sistemleri, masaüstü arayüzleri (PyQt/Tkinter), web geliştirme (Django/Flask) ve yapay zeka projeleri üretiyorum." data-en="Building progressive projects starting from modular Python console apps to file systems, desktop GUIs (PyQt/Tkinter), web apps (Django/Flask), and AI solutions.">Temel Python ve modüler mimariden başlayarak dosya sistemleri, masaüstü arayüzleri (PyQt/Tkinter), web geliştirme (Django/Flask) ve yapay zeka projeleri üretiyorum.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="yetenekler">
+            <h2 class="section-title" data-tr="Teknolojiler & Yol Haritam" data-en="Technologies & Roadmap">Teknolojiler & Yol Haritam</h2>
+            <p class="section-desc" data-tr="Aktif olarak kullandığım araçlar ve eğitim sürecimde odaklandığım teknolojiler." data-en="Tools I actively use and technologies currently on my learning roadmap.">Aktif olarak kullandığım araçlar ve eğitim sürecimde odaklandığım teknolojiler.</p>
+
+            <div class="skills-group">
+                <div class="skills-label" data-tr="Aktif Kullandıklarım" data-en="Currently Using">Aktif Kullandıklarım</div>
+                <div class="tag-list">
+                    <span class="tag tag-active">Python 3</span>
+                    <span class="tag tag-active">VS Code</span>
+                    <span class="tag tag-active">Git & GitHub</span>
+                    <span class="tag tag-active">Markdown</span>
+                    <span class="tag tag-active">Turtle Graphics</span>
+                    <span class="tag tag-active" data-tr="Modüler Programlama" data-en="Modular Programming">Modüler Programlama</span>
+                </div>
+            </div>
+
+            <div class="skills-group">
+                <div class="skills-label" data-tr="Eğitim Yol Haritamda" data-en="Learning Next">Eğitim Yol Haritamda</div>
+                <div class="tag-list">
+                    <span class="tag tag-learning" data-tr="Dosya & Veritabanı İşlemleri" data-en="File I/O & Databases">Dosya & Veritabanı İşlemleri</span>
+                    <span class="tag tag-learning">PyQt5 / Tkinter</span>
+                    <span class="tag tag-learning">Django / Flask</span>
+                    <span class="tag tag-learning" data-tr="Yapay Zeka & Veri Bilimi" data-en="AI & Data Science">Yapay Zeka & Veri Bilimi</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projeler">
+            <h2 class="section-title" data-tr="Projelerim" data-en="Projects">Projelerim</h2>
+            <p class="section-desc" data-tr="Geliştirdiğim ve geliştirmekte olduğum yazılım projeleri." data-en="Software projects I have built and am currently developing.">Geliştirdiğim ve geliştirmekte olduğum yazılım projeleri.</p>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="project-header">
+                        <span class="card-meta">PROJE 01</span>
+                        <span class="pill pill-done" data-tr="Tamamlandı" data-en="Completed">Tamamlandı</span>
+                    </div>
+                    <h3 data-tr="Çok Amaçlı Python Konsol Uygulaması" data-en="Multi-Purpose Python Console App">Çok Amaçlı Python Konsol Uygulaması</h3>
+                    <p data-tr="10 ayrı modül ve 35'ten fazla işlev barındıran modüler konsol uygulaması. Hesap makinesi, 5 oyun, Turtle şekil çizdirme, takvim, not analizi, BMI, döviz/birim ve sıcaklık çevirici içerir." data-en="A modular console application with 10 separate modules and 35+ functions including a calculator, 5 mini-games, Turtle graphics, calendar, grade analyzer, BMI, currency, and temperature converters.">10 ayrı modül ve 35'ten fazla işlev barındıran modüler konsol uygulaması. Hesap makinesi, 5 oyun, Turtle şekil çizdirme, takvim, not analizi, BMI, döviz/birim ve sıcaklık çevirici içerir.</p>
+                    <div class="project-tags">
+                        <span class="mini-tag">Python</span>
+                        <span class="mini-tag">moduller/</span>
+                        <span class="mini-tag">Turtle</span>
+                        <span class="mini-tag">Random</span>
+                        <span class="mini-tag">Datetime</span>
+                    </div>
+                    <a href="https://github.com/erenCigdem/Python-Proje-1" target="_blank" class="project-link" data-tr="GitHub'da İncele →" data-en="View on GitHub →">GitHub'da İncele →</a>
+                </div>
+
+                <div class="card">
+                    <div class="project-header">
+                        <span class="card-meta">PROJE 02</span>
+                        <span class="pill pill-soon" data-tr="Yakında" data-en="Coming Soon">Yakında</span>
+                    </div>
+                    <h3 data-tr="Dosya Tabanlı Veri Yönetim Uygulaması" data-en="File-Based Data Management App">Dosya Tabanlı Veri Yönetim Uygulaması</h3>
+                    <p data-tr="Verileri kalıcı olarak dosyalarda saklayan; kayıt ekleme, listeleme, arama, güncelleme ve silme (CRUD) işlemlerini destekleyen özgün Python uygulaması ve .exe derlemesi." data-en="An original file-persistent Python CRUD application supporting adding, listing, searching, updating, and deleting records, packaged as a standalone executable.">Verileri kalıcı olarak dosyalarda saklayan; kayıt ekleme, listeleme, arama, güncelleme ve silme (CRUD) işlemlerini destekleyen özgün Python uygulaması ve .exe derlemesi.</p>
+                    <div class="project-tags">
+                        <span class="mini-tag">Python</span>
+                        <span class="mini-tag">File I/O</span>
+                        <span class="mini-tag">CRUD</span>
+                        <span class="mini-tag">.exe</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="project-header">
+                        <span class="card-meta">PROJE 03</span>
+                        <span class="pill pill-soon" data-tr="Planlanıyor" data-en="Planned">Planlanıyor</span>
+                    </div>
+                    <h3 data-tr="Masaüstü Arayüz Uygulaması (GUI)" data-en="Desktop GUI Application">Masaüstü Arayüz Uygulaması (GUI)</h3>
+                    <p data-tr="PyQt5 veya Tkinter kullanılarak şifreli giriş ekranına, veritabanı desteğine ve günlük hayatta kullanılabilecek grafik arayüze sahip masaüstü uygulaması." data-en="A desktop application built with PyQt5 or Tkinter featuring a password login screen, database storage, and a practical real-world graphical interface.">PyQt5 veya Tkinter kullanılarak şifreli giriş ekranına, veritabanı desteğine ve günlük hayatta kullanılabilecek grafik arayüze sahip masaüstü uygulaması.</p>
+                    <div class="project-tags">
+                        <span class="mini-tag">PyQt5 / Tkinter</span>
+                        <span class="mini-tag">Database</span>
+                        <span class="mini-tag">GUI</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="project-header">
+                        <span class="card-meta">PROJE 04 & 05</span>
+                        <span class="pill pill-soon" data-tr="Planlanıyor" data-en="Planned">Planlanıyor</span>
+                    </div>
+                    <h3 data-tr="Web Uygulaması & Yapay Zeka Projesi" data-en="Web Application & AI Project">Web Uygulaması & Yapay Zeka Projesi</h3>
+                    <p data-tr="Django veya Flask ile geliştirilecek canlı web uygulaması ve kurs sonunda geliştirilecek yapay zeka tabanlı bitirme projesi." data-en="A deployed Django/Flask web application and a final AI-powered capstone project at the conclusion of the program.">Django veya Flask ile geliştirilecek canlı web uygulaması ve kurs sonunda geliştirilecek yapay zeka tabanlı bitirme projesi.</p>
+                    <div class="project-tags">
+                        <span class="mini-tag">Django / Flask</span>
+                        <span class="mini-tag">AI</span>
+                        <span class="mini-tag">Web</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="iletisim">
+            <div class="contact-box">
+                <h2 data-tr="İletişime Geç" data-en="Get In Touch">İletişime Geç</h2>
+                <p data-tr="Projelerim, yazılım geliştirme süreçleri veya iş birliği fikirleri hakkında bana her zaman ulaşabilirsiniz." data-en="Feel free to reach out regarding my projects, software development, or collaboration ideas.">Projelerim, yazılım geliştirme süreçleri veya iş birliği fikirleri hakkında bana her zaman ulaşabilirsiniz.</p>
+                <div class="hero-buttons">
+                    <a href="mailto:naziferen1@gmail.com" class="btn btn-primary">naziferen1@gmail.com</a>
+                    <a href="https://github.com/erenCigdem" target="_blank" class="btn btn-secondary">github.com/erenCigdem</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 Eren Çiğdem — <span data-tr="GitHub Pages ile yayınlanmaktadır." data-en="Hosted on GitHub Pages.">GitHub Pages ile yayınlanmaktadır.</span></p>
+    </footer>
+
+    <script>
+        let currentLang = 'tr';
+        function toggleLanguage() {
+            currentLang = currentLang === 'tr' ? 'en' : 'tr';
+            document.documentElement.lang = currentLang;
+            document.getElementById('langToggle').textContent = currentLang === 'tr' ? 'EN' : 'TR';
+            document.querySelectorAll('[data-tr][data-en]').forEach(el => {
+                el.textContent = el.getAttribute('data-' + currentLang);
+            });
+        }
+    </script>
+</body>
+</html>
