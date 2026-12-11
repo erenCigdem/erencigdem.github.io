@@ -227,10 +227,10 @@
             font-size: 0.98rem;
         }
 
-        /* Grids & Cards */
+        /* Grids & Cards (Masaüstünde 2x2 tam simetrik düzen) */
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            grid-template-columns: repeat(2, 1fr);
             gap: 1.25rem;
         }
 
@@ -239,6 +239,8 @@
             border: 1px solid var(--border);
             border-radius: 14px;
             padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
             transition: border-color 0.2s, transform 0.2s;
         }
 
@@ -354,6 +356,7 @@
         }
 
         .project-link {
+            margin-top: auto;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
@@ -397,7 +400,10 @@
             border-top: 1px solid var(--border);
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 720px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
             .nav-links {
                 display: none;
             }
@@ -467,6 +473,8 @@
                 <div class="skills-label" data-tr="Aktif Kullandıklarım" data-en="Currently Using">Aktif Kullandıklarım</div>
                 <div class="tag-list">
                     <span class="tag tag-active">Python 3</span>
+                    <span class="tag tag-active" data-tr="Dosya İşlemleri (File I/O)" data-en="File I/O">Dosya İşlemleri (File I/O)</span>
+                    <span class="tag tag-active">PyInstaller (.exe)</span>
                     <span class="tag tag-active">VS Code</span>
                     <span class="tag tag-active">Git & GitHub</span>
                     <span class="tag tag-active">Markdown</span>
@@ -478,7 +486,7 @@
             <div class="skills-group">
                 <div class="skills-label" data-tr="Eğitim Yol Haritamda" data-en="Learning Next">Eğitim Yol Haritamda</div>
                 <div class="tag-list">
-                    <span class="tag tag-learning" data-tr="Dosya & Veritabanı İşlemleri" data-en="File I/O & Databases">Dosya & Veritabanı İşlemleri</span>
+                    <span class="tag tag-learning" data-tr="Veritabanı (SQLite / SQL)" data-en="Databases (SQLite / SQL)">Veritabanı (SQLite / SQL)</span>
                     <span class="tag tag-learning">PyQt5 / Tkinter</span>
                     <span class="tag tag-learning">Django / Flask</span>
                     <span class="tag tag-learning" data-tr="Yapay Zeka & Veri Bilimi" data-en="AI & Data Science">Yapay Zeka & Veri Bilimi</span>
@@ -511,22 +519,24 @@
                 <div class="card">
                     <div class="project-header">
                         <span class="card-meta">PROJE 02</span>
-                        <span class="pill pill-soon" data-tr="Yakında" data-en="Coming Soon">Yakında</span>
+                        <span class="pill pill-done" data-tr="Tamamlandı" data-en="Completed">Tamamlandı</span>
                     </div>
-                    <h3 data-tr="Dosya Tabanlı Veri Yönetim Uygulaması" data-en="File-Based Data Management App">Dosya Tabanlı Veri Yönetim Uygulaması</h3>
-                    <p data-tr="Verileri kalıcı olarak dosyalarda saklayan; kayıt ekleme, listeleme, arama, güncelleme ve silme (CRUD) işlemlerini destekleyen özgün Python uygulaması ve .exe derlemesi." data-en="An original file-persistent Python CRUD application supporting adding, listing, searching, updating, and deleting records, packaged as a standalone executable.">Verileri kalıcı olarak dosyalarda saklayan; kayıt ekleme, listeleme, arama, güncelleme ve silme (CRUD) işlemlerini destekleyen özgün Python uygulaması ve .exe derlemesi.</p>
+                    <h3 data-tr="Üniversite Ders & GNO Takip Sistemi" data-en="University Course & GPA Tracker">Üniversite Ders & GNO Takip Sistemi</h3>
+                    <p data-tr="Verileri dersler.txt dosyasında kalıcı olarak saklayan; ekleme, listeleme, arama, güncelleme ve silme (CRUD) işlemleri ile 4'lük sistemde dönem GNO'su hesaplayan ve taşınabilir .exe olarak çalışan Python uygulaması." data-en="A file-persistent Python CRUD application storing courses in dersler.txt with add, list, search, update, and delete operations, 4.0-scale weighted GPA reporting, and standalone .exe packaging.">Verileri dersler.txt dosyasında kalıcı olarak saklayan; ekleme, listeleme, arama, güncelleme ve silme (CRUD) işlemleri ile 4'lük sistemde dönem GNO'su hesaplayan ve taşınabilir .exe olarak çalışan Python uygulaması.</p>
                     <div class="project-tags">
                         <span class="mini-tag">Python</span>
                         <span class="mini-tag">File I/O</span>
                         <span class="mini-tag">CRUD</span>
+                        <span class="mini-tag">PyInstaller</span>
                         <span class="mini-tag">.exe</span>
                     </div>
+                    <a href="https://github.com/erenCigdem/Python-Proje-2" target="_blank" class="project-link" data-tr="GitHub'da İncele →" data-en="View on GitHub →">GitHub'da İncele →</a>
                 </div>
 
                 <div class="card">
                     <div class="project-header">
                         <span class="card-meta">PROJE 03</span>
-                        <span class="pill pill-soon" data-tr="Planlanıyor" data-en="Planned">Planlanıyor</span>
+                        <span class="pill pill-soon" data-tr="Sırada" data-en="Up Next">Sırada</span>
                     </div>
                     <h3 data-tr="Masaüstü Arayüz Uygulaması (GUI)" data-en="Desktop GUI Application">Masaüstü Arayüz Uygulaması (GUI)</h3>
                     <p data-tr="PyQt5 veya Tkinter kullanılarak şifreli giriş ekranına, veritabanı desteğine ve günlük hayatta kullanılabilecek grafik arayüze sahip masaüstü uygulaması." data-en="A desktop application built with PyQt5 or Tkinter featuring a password login screen, database storage, and a practical real-world graphical interface.">PyQt5 veya Tkinter kullanılarak şifreli giriş ekranına, veritabanı desteğine ve günlük hayatta kullanılabilecek grafik arayüze sahip masaüstü uygulaması.</p>
